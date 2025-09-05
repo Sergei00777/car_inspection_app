@@ -1,0 +1,42 @@
+car_inspection_app/
+│
+├── main.py                      # Главный запускаемый файл
+├── requirements.txt             # Зависимости проекта
+│
+├── core/                        # Ядро приложения
+│   ├── __init__.py
+│   ├── models.py               # Классы данных (CarData, InspectionData, etc.)
+│   ├── database_handler.py     # Работа с БД (SQLite)
+│   └── pdf_exporter.py         # Генерация PDF отчета
+│
+├── ui/                          # Модуль пользовательского интерфейса
+│   ├── __init__.py
+│   ├── main_window.py          # Главное окно (QMainWindow)
+│   ├── tabs/                   # Пакет с вкладками
+│   │   ├── __init__.py
+│   │   ├── general_info_tab.py # Вкл. 1: Клиент и авто
+│   │   ├── equipment_tab.py    # Вкл. 2: Комплектация
+│   │   ├── test_drive_tab.py   # Вкл. 3: Тест-драйв
+│   │   ├── exterior_tab.py     # Вкл. 4: Внешний осмотр (с графикой)
+│   │   ├── interior_tab.py     # Вкл. 5: Салон
+│   │   ├── legal_tab.py        # Вкл. 6: Юр. чистота
+│   │   ├── tech_state_tab.py   # Вкл. 7: Тех. состояние
+│   │   └── summary_tab.py      # Вкл. 8: Итоги
+│   │
+│   └── widgets/                # Кастомные виджеты
+│       ├── __init__.py
+│       ├── car_diagram_widget.py # Виджет схемы авто для exterior_tab
+│       └── defect_dialog.py    # Диалог для ввода данных о дефекте
+│
+├── assets/                     # Ресурсы
+│   ├── icons/                  # Иконки для кнопок и т.д.
+│   └── car_diagram.png         # Изображение схемы автомобиля
+│
+├── data/                       # Данные приложения
+│   ├── app.db                  # Файл базы данных SQLite
+│   └── templates/              # Шаблоны для отчетов
+│       └── inspection_template.html # (Опционально) для PDF
+│
+└── outputs/                    # Папка для сгенерированных отчетов
+    ├── pdf/                    # Готовые PDF-чеки
+    └── temp/                   # Временные файлы
